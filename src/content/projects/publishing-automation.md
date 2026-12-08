@@ -12,6 +12,30 @@ accent: '#4cc9f0'
 private: true
 skills: [Python, FastAPI, React, TypeScript, SQLite, LLMs, Claude API, OpenAI API, Whisper, Prompt Engineering, ffmpeg, OpenCV, REST APIs, Scheduling, Automation, Human-in-the-loop, PWA, VPS Deployment]
 gallery:
+  - type: embed
+    src: /media/reach/stageshow/embed.html?demo=captions&frame=browser
+    frame: browser
+    aspect: 1.991
+    alt: Animated demo. On the Captions page, AI writes two captions for a new video in the creator's voice, each with its hook marked. One is picked, approved, and sent to the Queue for five platforms.
+    caption: AI writes captions in his voice, he picks one
+  - type: embed
+    src: /media/reach/stageshow/embed.html?demo=batch&frame=browser
+    frame: browser
+    aspect: 1.991
+    alt: Animated demo. Six approved drafts are ticked in the Queue and scheduled in one click. On the Schedule's week view, every day from today to Sunday fills with posts on X, TikTok and Instagram.
+    caption: A week of posts in one click
+  - type: embed
+    src: /media/reach/stageshow/embed.html?demo=library&frame=browser
+    frame: browser
+    aspect: 1.991
+    alt: Animated demo. A new video lands in the Library and the AI gives it topic labels and a clean title. Picking the habits topic leaves only those videos, and searching for phone shows the two that say it, with the line where it was said.
+    caption: Every video labelled by topic, and easy to find
+  - type: embed
+    src: /media/reach/stageshow/embed.html?demo=by-hand&frame=phone
+    frame: none
+    aspect: 0.4756
+    alt: Animated demo on a phone. An alert says a LinkedIn post is due. Tapping it opens Reach on that post, the caption is copied, and Mark posted clears it.
+    caption: No API? A phone alert, then copy and post
   - type: image
     src: /media/reach/connects-dark.webp
     srcLight: /media/reach/connects-light.webp
