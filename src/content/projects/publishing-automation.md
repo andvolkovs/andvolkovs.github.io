@@ -52,7 +52,7 @@ gallery:
     src: /media/reach/connects-dark.webp
     srcLight: /media/reach/connects-light.webp
     frame: none
-    alt: "What Reach connects to: AI models that draft the captions, eight networks it publishes to, videos and built-in tools, and outside AI agents"
+    alt: "What Reach connects to, left to right: his videos come in by upload or from Google Drive, Reach turns speech into text, writes captions in his voice, adds hooks and calls to action, makes carousels, labels videos by topic and books the posts, and posts go out to eight networks. Underneath, AI models write the drafts and AI agents can add hooks but can't post."
     caption: What it connects to
 workflow:
   - title: Upload
