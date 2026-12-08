@@ -17,7 +17,8 @@ const media = z.object({
   poster: z.string().optional(),
   /** The poster in light mode, when it differs (an embed's still is drawn per theme). */
   posterLight: z.string().optional(),
-  caption: z.string().optional(),
+  /** One line under the gallery. Kept short so it fits beside the arrows on a phone. */
+  caption: z.string().max(60, 'Gallery captions are 60 characters at most').optional(),
   alt: z.string().optional(),
   /** How the project window frames it: a browser window, a phone, or none. */
   frame: z.enum(['browser', 'phone', 'none']).optional(),

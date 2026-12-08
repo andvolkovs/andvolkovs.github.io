@@ -48,7 +48,16 @@ const frameOf = (m: Item) => m.frame ?? (m.type === 'image' || m.type === 'video
   </div>
 
   <div class="under">
-    <p class="cap" data-cap aria-live="polite">{items[0]?.caption}</p>
+    <div class="cap">
+      <p data-cap aria-live="polite">{items[0]?.caption}</p>
+      {/* Every caption, invisible, in the same cell: the row is as tall as the longest one
+          at any width, so switching slides never moves what's below */}
+      {items.map((m) => (
+        <span class="sizer" aria-hidden="true">
+          {m.caption}
+        </span>
+      ))}
+    </div>
     {
       items.length > 1 && (
         <div class="ctrl">
@@ -411,9 +420,18 @@ const frameOf = (m: Item) => m.frame ?? (m.type === 'image' || m.type === 'video
     min-height: 2.25rem;
   }
   .cap {
+    display: grid;
+    align-items: center;
     font-size: 0.85rem;
     color: var(--text-dim);
     min-width: 0;
+  }
+  .cap > * {
+    grid-area: 1 / 1;
+    margin: 0;
+  }
+  .sizer {
+    visibility: hidden;
   }
   .dots {
     display: flex;
