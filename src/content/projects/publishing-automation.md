@@ -1,14 +1,14 @@
 ---
 title: Publishing Automation
 summary: One video in, posts on eight platforms out
-icon: broadcast
+icon: ripple
 tagline: AI writes the captions in the creator's own voice, and the posts go out on schedule on eight platforms.
 year: 2026
 status: live
 role: Solo developer
 featured: true
 order: 2
-accent: '#4cc9f0'
+accent: '#f2b64f'
 private: true
 skills: [Python, FastAPI, React, TypeScript, SQLite, LLMs, Claude API, OpenAI API, Whisper, Prompt Engineering, ffmpeg, OpenCV, REST APIs, Scheduling, Automation, Human-in-the-loop, PWA, VPS Deployment]
 gallery:
@@ -30,6 +30,18 @@ gallery:
     aspect: 1.991
     alt: Animated demo. A new video lands in the Library and the AI gives it topic labels and a clean title. Picking the habits topic leaves only those videos, and searching for phone shows the two that say it, with the line where it was said.
     caption: Every video labelled by topic, and easy to find
+  - type: embed
+    src: /media/reach/stageshow/embed.html?demo=hooks&frame=browser
+    frame: browser
+    aspect: 1.991
+    alt: Animated demo. On the Hooks and CTAs page, the AI reads a video and offers three hooks for its first seconds. A better one is picked and given the TikTok look, a call to action is ticked for the last seconds, and the video is made.
+    caption: Hooks that stop the scroll, and a call to action at the end
+  - type: embed
+    src: /media/reach/stageshow/embed.html?demo=carousel&frame=browser
+    frame: browser
+    aspect: 1.991
+    alt: Animated demo. From a video in the Library, the AI writes a five-slide carousel in the creator's voice. The editor steps through the cover, the points and the call to action, and the carousel is added to the Queue for X, TikTok and Instagram.
+    caption: A carousel from every video
   - type: embed
     src: /media/reach/stageshow/embed.html?demo=by-hand&frame=phone
     frame: none

@@ -142,6 +142,20 @@ export const icons: Record<string, ProjectIconArt> = {
       <circle cx="50" cy="50" r="9" fill="#f8fafc" stroke="#022c22" stroke-width="2.5" />
       <path d="M50 44.2l1.5 4.3 4.3 1.5-4.3 1.5-1.5 4.3-1.5-4.3-4.3-1.5 4.3-1.5z" fill="#059669" />`,
   },
+  /** Publishing Automation: Reach's own icon (frontend/public/icon.svg in the Reach repo), a play
+   *  button sending ripples outward: one video, reaching further. Drawn on a 512 grid. */
+  ripple: {
+    bg: 'linear-gradient(160deg, #1d3350 0%, #0f1c2b 100%)',
+    art: `
+      <g transform="scale(0.125)">
+      <path d="M126 190v132l106-66z" fill="#f2b64f" stroke="#f2b64f" stroke-width="28" stroke-linejoin="round"/>
+      <g fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round">
+        <path d="M257.9 178.9A120 120 0 0 1 257.9 333.1" opacity=".95"/>
+        <path d="M300.1 143.5A175 175 0 0 1 300.1 368.5" opacity=".62"/>
+        <path d="M342.2 108.1A230 230 0 0 1 342.2 403.9" opacity=".34"/>
+      </g>
+      </g>`,
+  },
   /** Helm: the app's own icon (apps/web/public/favicon.svg in the Helm repo), a ship's helm that
    *  doubles as a network, its magenta hub and top handle marking the heading. Drawn on a 512 grid. */
   helm: {
