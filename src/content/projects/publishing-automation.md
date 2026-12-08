@@ -14,36 +14,48 @@ skills: [Python, FastAPI, React, TypeScript, SQLite, LLMs, Claude API, OpenAI AP
 gallery:
   - type: embed
     src: /media/reach/stageshow/embed.html?demo=captions&frame=browser
+    poster: /media/reach/stageshow/posters/captions-dark.webp
+    posterLight: /media/reach/stageshow/posters/captions-light.webp
     frame: browser
     aspect: 1.991
     alt: Animated demo. On the Captions page, AI writes two captions for a new video in the creator's voice, each with its hook marked. One is picked, approved, and sent to the Queue for five platforms.
     caption: AI writes captions in his voice, he picks one
   - type: embed
     src: /media/reach/stageshow/embed.html?demo=batch&frame=browser
+    poster: /media/reach/stageshow/posters/batch-dark.webp
+    posterLight: /media/reach/stageshow/posters/batch-light.webp
     frame: browser
     aspect: 1.991
     alt: Animated demo. Six approved drafts are ticked in the Queue and scheduled in one click. On the Schedule's week view, every day from today to Sunday fills with posts on X, TikTok and Instagram.
     caption: A week of posts in one click
   - type: embed
     src: /media/reach/stageshow/embed.html?demo=library&frame=browser
+    poster: /media/reach/stageshow/posters/library-dark.webp
+    posterLight: /media/reach/stageshow/posters/library-light.webp
     frame: browser
     aspect: 1.991
     alt: Animated demo. A new video lands in the Library and the AI gives it topic labels and a clean title. Picking the habits topic leaves only those videos, and searching for phone shows the two that say it, with the line where it was said.
     caption: Every video labelled by topic, and easy to find
   - type: embed
     src: /media/reach/stageshow/embed.html?demo=hooks&frame=browser
+    poster: /media/reach/stageshow/posters/hooks-dark.webp
+    posterLight: /media/reach/stageshow/posters/hooks-light.webp
     frame: browser
     aspect: 1.991
     alt: Animated demo. On the Hooks and CTAs page, the AI reads a video and offers three hooks for its first seconds. A better one is picked and given the TikTok look, a call to action is ticked for the last seconds, and the video is made.
     caption: Hooks that stop the scroll, and a call to action at the end
   - type: embed
     src: /media/reach/stageshow/embed.html?demo=carousel&frame=browser
+    poster: /media/reach/stageshow/posters/carousel-dark.webp
+    posterLight: /media/reach/stageshow/posters/carousel-light.webp
     frame: browser
     aspect: 1.991
     alt: Animated demo. From a video in the Library, the AI writes a five-slide carousel in the creator's voice. The editor steps through the cover, the points and the call to action, and the carousel is added to the Queue for X, TikTok and Instagram.
     caption: A carousel from every video
   - type: embed
     src: /media/reach/stageshow/embed.html?demo=by-hand&frame=phone
+    poster: /media/reach/stageshow/posters/by-hand-dark.webp
+    posterLight: /media/reach/stageshow/posters/by-hand-light.webp
     frame: none
     aspect: 0.4756
     alt: Animated demo on a phone. An alert says a LinkedIn post is due. Tapping it opens Reach on that post, the caption is copied, and Mark posted clears it.

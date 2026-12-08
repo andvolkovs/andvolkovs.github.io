@@ -15,6 +15,8 @@ const media = z.object({
   /** Optional light-theme version of an image; `src` is then the dark one. */
   srcLight: z.string().optional(),
   poster: z.string().optional(),
+  /** The poster in light mode, when it differs (an embed's still is drawn per theme). */
+  posterLight: z.string().optional(),
   caption: z.string().optional(),
   alt: z.string().optional(),
   /** How the project window frames it: a browser window, a phone, or none. */

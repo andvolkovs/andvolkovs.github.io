@@ -17,24 +17,32 @@ cover:
 gallery:
   - type: embed
     src: /media/helm/stageshow/embed.html?demo=agent-hero&frame=browser
+    poster: /media/helm/stageshow/posters/agent-hero-dark.webp
+    posterLight: /media/helm/stageshow/posters/agent-hero-light.webp
     frame: browser
     aspect: 1.991
     alt: Animated demo. In Claude Code, an agent claims a task from the board over MCP, edits a file and hands it in for review. The card's badge turns to Review and the task is accepted.
     caption: An agent does a task, I approve it
   - type: embed
     src: /media/helm/stageshow/embed.html?demo=assistant&frame=browser
+    poster: /media/helm/stageshow/posters/assistant-dark.webp
+    posterLight: /media/helm/stageshow/posters/assistant-light.webp
     frame: browser
     aspect: 1.855
     alt: Animated demo. The assistant suggests an order for the Now tasks with a reason for each, and the cards move into that order once it is applied.
     caption: The assistant suggests an order
   - type: embed
     src: /media/helm/stageshow/embed.html?demo=voice&frame=phone
+    poster: /media/helm/stageshow/posters/voice-dark.webp
+    posterLight: /media/helm/stageshow/posters/voice-light.webp
     frame: none
     aspect: 0.4756
     alt: Animated demo on a phone. Spoken words stream in, Helm drafts the task with its project, priority, estimate and a subtask, and it is added to the Trip to Lisbon project.
     caption: Say a task, check the draft
   - type: embed
     src: /media/helm/stageshow/embed.html?demo=today&frame=phone
+    poster: /media/helm/stageshow/posters/today-dark.webp
+    posterLight: /media/helm/stageshow/posters/today-light.webp
     frame: none
     aspect: 0.4755
     alt: Animated demo on a phone. A main task on Today is swiped right to finish it, the day's tally moves to 2 of 6 done, and Undo brings it back.

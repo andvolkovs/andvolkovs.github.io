@@ -39,7 +39,7 @@ const frameOf = (m: Item) => m.frame ?? (m.type === 'image' || m.type === 'video
                   <i />
                 </span>
               )}
-              <Media item={m} title={title} accent={accent} mode="full" eager={i === 0} />
+              <Media item={m} title={title} accent={accent} mode="full" eager={i === 0} defer={i > 0} />
             </div>
           </figure>
         ))
@@ -95,11 +95,67 @@ const frameOf = (m: Item) => m.frame ?? (m.type === 'image' || m.type === 'video
         if (next) next.disabled = i === slides.length - 1;
       };
 
+      // Live demos run on the page's own thread, so they start one at a time: the one on
+      // screen, then the next one once that has loaded. The rest wait until they're reached.
+      // (Each is a lazy iframe too, so nothing starts while the project window is closed.)
+      const demoAt = (i: number) => slides[i]?.querySelector<HTMLIFrameElement>('iframe.media[data-src]') ?? null;
+      const start = (f: HTMLIFrameElement | null) => {
+        if (f && !f.getAttribute('src')) f.src = f.dataset.src!;
+      };
+      const whenLoaded = (f: HTMLIFrameElement, then: () => void) => {
+        const doc = f.contentDocument;
+        if (doc && doc.URL !== 'about:blank' && doc.readyState === 'complete') then();
+        else f.addEventListener('load', then, { once: true });
+      };
+      // A demo over a still stays see-through until its first frame is drawn (its stage placed
+      // and fonts in), then fades in. Unknown pages show once loaded, or after 4 s at most.
+      const reveal = (f: HTMLIFrameElement) => {
+        const since = performance.now();
+        const drawn = () => {
+          const doc = f.contentDocument;
+          const stage = doc?.querySelector('.ss-stage');
+          if (!doc || performance.now() - since > 4000) return true;
+          if (!stage) return performance.now() - since > 1500;
+          return !stage.hasAttribute('data-placing') && doc.fonts.status === 'loaded';
+        };
+        const check = () => (drawn() ? (f.dataset.live = '') : requestAnimationFrame(check));
+        check();
+      };
+      track.querySelectorAll<HTMLIFrameElement>('iframe[data-poster]').forEach((f) => whenLoaded(f, () => reveal(f)));
+
+      // After the scroll stops, so jumping across several slides starts only the last. Where
+      // the browser says when a scroll ends, wait for that; elsewhere for a 150 ms pause.
+      const ends = 'onscrollend' in window;
+      let settle = 0;
+      const wake = (pause: number) => {
+        clearTimeout(settle);
+        settle = window.setTimeout(() => {
+          const i = index();
+          const here = demoAt(i);
+          const ahead = demoAt(i + 1);
+          start(here);
+          if (!ahead || ahead.getAttribute('src')) return;
+          // A moment after the one on screen has loaded, so its fonts and first frame come first
+          const warm = () => window.setTimeout(() => start(ahead), 800);
+          if (here) whenLoaded(here, warm);
+          else warm();
+        }, pause);
+      };
+
       prev?.addEventListener('click', () => go(index() - 1));
       next?.addEventListener('click', () => go(index() + 1));
       dots.forEach((t) => t.addEventListener('click', () => go(Number(t.dataset.to))));
-      track.addEventListener('scroll', sync, { passive: true });
+      track.addEventListener(
+        'scroll',
+        () => {
+          sync();
+          if (!ends) wake(150);
+        },
+        { passive: true },
+      );
+      if (ends) track.addEventListener('scrollend', () => wake(0));
       sync();
+      wake(0);
 
       // ← / → move between screenshots while focus is in here
       show.addEventListener('keydown', (e) => {
@@ -112,7 +168,7 @@ const frameOf = (m: Item) => m.frame ?? (m.type === 'image' || m.type === 'video
       const zoom = show.querySelector<HTMLDialogElement>('[data-zoom]')!;
       const big = zoom.querySelector('img')!;
       const live = zoom.querySelector('iframe')!;
-      track.querySelectorAll<HTMLImageElement>('img').forEach((img) =>
+      track.querySelectorAll<HTMLImageElement>('img:not(.poster)').forEach((img) =>
         img.addEventListener('click', () => {
           big.src = img.currentSrc || img.src;
           big.alt = img.alt;
@@ -133,7 +189,7 @@ const frameOf = (m: Item) => m.frame ?? (m.type === 'image' || m.type === 'video
         win.setAttribute('aria-label', `Enlarge demo: ${demo.title}`);
         const open = () => {
           live.style.setProperty('--ar', win.style.getPropertyValue('--ar') || '1.6');
-          live.src = demo.src;
+          live.src = demo.dataset.src || demo.src;
           live.title = demo.title;
           live.hidden = false;
           big.hidden = true;

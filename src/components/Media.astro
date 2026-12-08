@@ -17,9 +17,14 @@ interface Props {
   /** Autoplay cover videos immediately instead of on hover. */
   autoplay?: boolean;
   eager?: boolean;
+  /**
+   * Embeds only: leave the iframe empty (its address in data-src) until the gallery asks
+   * for it. A live demo shares the page's thread, so several starting at once slow them all.
+   */
+  defer?: boolean;
 }
 
-const { item, title, accent, mode = 'cover', autoplay = false, eager = false } = Astro.props;
+const { item, title, accent, mode = 'cover', autoplay = false, eager = false, defer = false } = Astro.props;
 const alt = item?.alt ?? item?.caption ?? title;
 const loading = eager ? 'eager' : 'lazy';
 ---
@@ -71,8 +76,30 @@ const loading = eager ? 'eager' : 'lazy';
         allowfullscreen
       />
     )
+  ) : item.poster ? (
+    // A still of the demo's first frame shows at once; the demo fades in over it when drawn
+    <div class="embed">
+      <img class:list={['poster', { 'only-dark': item.posterLight }]} src={item.poster} alt="" loading={loading} decoding="async" />
+      {item.posterLight && <img class="poster only-light" src={item.posterLight} alt="" loading={loading} decoding="async" />}
+      <iframe
+        class="media full frame"
+        src={defer ? undefined : item.src}
+        data-src={item.src}
+        data-poster
+        title={alt}
+        loading="lazy"
+        allowfullscreen
+      />
+    </div>
   ) : (
-    <iframe class="media full frame" src={item.src} title={alt} loading="lazy" allowfullscreen />
+    <iframe
+      class="media full frame"
+      src={defer ? undefined : item.src}
+      data-src={item.src}
+      title={alt}
+      loading="lazy"
+      allowfullscreen
+    />
   )
 }
 
@@ -96,5 +123,26 @@ const loading = eager ? 'eager' : 'lazy';
   .frame {
     aspect-ratio: 16 / 9;
     border: 0;
+  }
+
+  /* The still and the live demo share one cell; the demo is see-through until it's drawn */
+  .embed {
+    display: grid;
+    width: 100%;
+  }
+  .embed > * {
+    grid-area: 1 / 1;
+  }
+  .poster {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+  .frame[data-poster] {
+    transition: opacity 0.3s ease;
+  }
+  .frame[data-poster]:not([data-live]) {
+    opacity: 0;
   }
 </style>

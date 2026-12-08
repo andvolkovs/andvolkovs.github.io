@@ -337,7 +337,7 @@ button.chip:hover {
 
 /* Images with a dark and a light version (srcLight in a project's media).
    !important: gallery styles set display on every .media image. */
-:root:not([data-theme='light']) .media.only-light,
-:root[data-theme='light'] .media.only-dark {
+:root:not([data-theme='light']) :is(.media, .poster).only-light,
+:root[data-theme='light'] :is(.media, .poster).only-dark {
   display: none !important;
 }
